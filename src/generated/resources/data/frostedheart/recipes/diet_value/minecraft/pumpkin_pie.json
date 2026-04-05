@@ -1,0 +1,10 @@
+{
+  "type": "frostedheart:diet_override",
+  "group": {
+    "carbohydrate": 11200.0,
+    "fat": 0.0,
+    "protein": 5600.0,
+    "vegetable": 11200.0
+  },
+  "item": "minecraft:pumpkin_pie"
+}

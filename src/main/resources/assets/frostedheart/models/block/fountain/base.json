@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "frostedheart:block/fountain/base"
+  },
+  "loader": "forge:obj",
+  "model": "frostedheart:models/block/fountain/base.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "render_type": "cutout"
+}

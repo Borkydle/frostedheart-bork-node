@@ -1,0 +1,18 @@
+{
+  "the_fall_of_arcana": {
+    "sounds": [ {"name":"frostedheart:the_fall_of_arcana","stream":true}]
+  },
+  "ice_cracking": {
+    "subtitle": "subtitle.frostedheart.ice_cracking",
+    "sounds": [
+      "frostedheart:ice_cracking"
+    ]
+  },
+  "wind": {
+    "category": "weather",
+    "subtitle": "subtitle.frostedheart.wind",
+    "sounds": [
+      "frostedheart:wind"
+    ]
+  }
+}

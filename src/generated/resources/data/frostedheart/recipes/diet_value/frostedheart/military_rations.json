@@ -1,0 +1,10 @@
+{
+  "type": "frostedheart:diet_override",
+  "group": {
+    "carbohydrate": 7000.0,
+    "fat": 3500.0,
+    "protein": 7000.0,
+    "vegetable": 10500.0
+  },
+  "item": "frostedheart:military_rations"
+}
