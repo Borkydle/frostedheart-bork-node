@@ -101,7 +101,10 @@
     "create.MixinOpenConfigButtonHandler",
     "minecraft.fix.ConnectionMixin_ShowReason",
     "minecraft.water.LocalPlayerMixin",
-    "oculus.IrisRenderingPipelineAccess"
+    "oculus.IrisRenderingPipelineAccess",
+
+    "client.SunriseSunsetMusicMixin",
+    "client.MenuMusicMixin"
   ],
   "injectors": {
     "defaultRequire": 1

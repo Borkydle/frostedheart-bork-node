@@ -34,7 +34,7 @@ public class T2GeneratorMultiblock extends HeatingMultiblock {
     public T2GeneratorMultiblock() {
 
         super(new ResourceLocation(FHMain.MODID, "multiblocks/generator_t2"),
-                new BlockPos(3, 1, 3), new BlockPos(3, 2, 0), new BlockPos(7, 16, 7), Registration.GENERATOR_T2);
+                new BlockPos(1, 1, 1), new BlockPos(1, 1, 2), new BlockPos(3, 7, 3), Registration.GENERATOR_T2);
     }
 
 

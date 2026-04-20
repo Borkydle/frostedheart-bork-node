@@ -48,8 +48,12 @@ public record WorldTempData(ResourceLocation world,float temperature){
 		
 		String dim = w.dimension().location().toString();
 
-		if(dim.equals("minecraft:overworld"))
-		return WorldTemperature.OVERWORLD_BASELINE;
+		if(dim.equals("minecraft:overworld")){
+			// System.out.println("Dimension is overworld");
+			return WorldTemperature.OVERWORLD_BASELINE;
+		}
+
+		// System.out.println("Dimension is not overworld : " + dim);
 
 		return 20F;
 	}

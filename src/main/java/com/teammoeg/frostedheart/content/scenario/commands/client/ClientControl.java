@@ -309,8 +309,11 @@ public class ClientControl implements IClientControlCommand {
 		ClientScene.INSTANCE.layers.peekLast().freeLayer(name);
 		
 	}
+
 	@Override
 	public void bgm(IClientScene runner,@Param("n")@Param("name")String name) {
+		System.out.println("BGM CALLED: " + name);
+
 		//ISound sound=SimpleSound.music();
 		ClientUtils.getMc().getMusicManager().stopPlaying();
 		//ForgeRegistries.SOUND_EVENTS.getKeys().forEach(System.out::println);
@@ -322,10 +325,9 @@ public class ClientControl implements IClientControlCommand {
 		//ClientUtils.mc().getSoundManager().play(SimpleSoundInstance.forMusic(SoundEvent.createVariableRangeEvent(new ResourceLocation(name))));
 		sound.ifPresentOrElse(t->ClientUtils.getMc().getMusicManager().startPlaying(new Music(t, 0, 0, true)), ()->{
 			FHMain.LOGGER.error("[FHScenario] Music "+name+" Not found");
-		});
-		
-	
+		});		
 	}
+
 	@Override
 	public void stopbgm(IClientScene runner) {
 		//ISound sound=SimpleSound.music();

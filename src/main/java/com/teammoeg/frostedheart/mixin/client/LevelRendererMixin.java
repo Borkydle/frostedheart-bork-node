@@ -59,7 +59,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.teammoeg.frostedheart.content.climate.render.BlizzardRenderer;
 
 import java.util.Random;
 
@@ -92,18 +91,18 @@ public abstract class LevelRendererMixin {
     /**
      * Render blizzard. TODO: Implement directly using primal winter code
      */
-   @Inject(method = "renderSnowAndRain", at = @At("HEAD"), cancellable = true)
-   public void inject$renderWeather(LightTexture manager, float partialTicks, double x, double y, double z, CallbackInfo ci) {
-       if (this.minecraft != null && this.minecraft.gameRenderer != null) {
-           // ClimateData data = ClimateData.get(world);
-           // blizzard when vanilla 'thundering' is true, to save us from doing sync
-           if (level.isThundering()) {
-               BlizzardRenderer.renderBlizzard(minecraft, this.level, manager, ticks, partialTicks, x, y, z);
-               // Road-block injection to remove any Vanilla / Primal Winter weather rendering code
-               ci.cancel();
-           }
-       }
-   }
+//    @Inject(method = "renderSnowAndRain", at = @At("HEAD"), cancellable = true)
+//    public void inject$renderWeather(LightTexture manager, float partialTicks, double x, double y, double z, CallbackInfo ci) {
+//        if (this.minecraft != null && this.minecraft.gameRenderer != null) {
+//            // ClimateData data = ClimateData.get(world);
+//            // blizzard when vanilla 'thundering' is true, to save us from doing sync
+//            if (level.isThundering()) {
+//                BlizzardRenderer.renderBlizzard(minecraft, this.level, manager, ticks, partialTicks, x, y, z);
+//                // Road-block injection to remove any Vanilla / Primal Winter weather rendering code
+//                ci.cancel();
+//            }
+//        }
+//    }
 
     /**
      * Capture camera pose for infrared view rendering.
@@ -214,7 +213,28 @@ public abstract class LevelRendererMixin {
                     final double fluidY = fluid.getHeight(level, pos);
                     final ParticleOptions particle = !fluid.is(FluidTags.LAVA) && !state.is(Blocks.MAGMA_BLOCK) && !CampfireBlock.isLitCampfire(state) ? FHParticleTypes.SNOW.get() : ParticleTypes.SMOKE;
 
-                    level.addParticle(particle, pos.getX() + dx, pos.getY() + Math.max(blockY, fluidY), pos.getZ() + dz, 0d, 0d, 0d);
+                    double time = ticks;
+
+                    double angle = time * 0.1 + random.nextDouble();
+                    double swirl = 0.3;
+
+                    double windX = Math.cos(angle) * swirl;
+                    double windZ = Math.sin(angle) * swirl;
+
+                    // gusts
+                    double gust = 0.5 + Math.sin(time * 0.05) * 0.5;
+                    windX *= gust;
+                    windZ *= gust;
+
+                    // slow fall
+                    double fallSpeed = -0.02 - random.nextDouble() * 0.02;
+
+                    level.addParticle(particle,
+                        pos.getX() + dx,
+                        pos.getY() + Math.max(blockY, fluidY),
+                        pos.getZ() + dz,
+                        windX, fallSpeed, windZ
+                    );
                 }
             }
 

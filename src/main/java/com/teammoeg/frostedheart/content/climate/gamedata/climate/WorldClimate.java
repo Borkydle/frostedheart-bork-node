@@ -896,8 +896,4 @@ public class WorldClimate implements NBTSerializable {
 	public ClimateType getGlobalClimate() {
 		return this.getHourData().getType();
 	}
-
-
-
-
 }

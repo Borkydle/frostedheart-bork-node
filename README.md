@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Frosted Heart 
 - The Core Mod of The Winter Rescue
 - Issues should go to the [TWR Issue Tracker](https://github.com/TeamMoegMC/The-Winter-Rescue/issues)
@@ -156,3 +157,6 @@ considered as a team member and be in the in-game credit page.
 ## License
 
 GNU General Public License v3.0
+=======
+# frostedheart-bork-node
+>>>>>>> 31156b3af5e1cf076417cfcac230030a64b83e77

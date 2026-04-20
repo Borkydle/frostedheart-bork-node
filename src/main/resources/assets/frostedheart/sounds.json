@@ -1,18 +1,77 @@
 {
-  "the_fall_of_arcana": {
-    "sounds": [ {"name":"frostedheart:the_fall_of_arcana","stream":true}]
+  "damned_souls": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:damned_souls", "stream": true }
+    ]
   },
+  "frostpunk_theme": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:frostpunk_theme", "stream": true }
+    ]
+  },
+  "the_last_flame": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:the_last_flame", "stream": true }
+    ]
+  },
+  "are_we_alone": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:are_we_alone", "stream": true }
+    ]
+  },
+  "brave_new_world": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:brave_new_world", "stream": true }
+    ]
+  },
+  "into_the_storm": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:into_the_storm", "stream": true }
+    ]
+  },
+  "still_cold_world": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:still_cold_world", "stream": true }
+    ]
+  },
+  "streets_of_new_london": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:streets_of_new_london", "stream": true }
+    ]
+  },
+  "the_darkest_of_day": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:the_darkest_of_day", "stream": true }
+    ]
+  },
+  "the_shepherd": {
+    "category": "music",
+    "sounds": [
+      { "name": "frostedheart:the_shepherd", "stream": true }
+    ]
+  },
+
   "ice_cracking": {
     "subtitle": "subtitle.frostedheart.ice_cracking",
     "sounds": [
-      "frostedheart:ice_cracking"
+      { "name": "frostedheart:ice_cracking" }
     ]
   },
+
   "wind": {
     "category": "weather",
     "subtitle": "subtitle.frostedheart.wind",
     "sounds": [
-      "frostedheart:wind"
+      { "name": "frostedheart:wind" }
     ]
   }
 }
